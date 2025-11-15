@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>Tech4FM - Resposta ao vivo</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; background:#f5f5f5; color:#222; }
+    .card { background:#fff; padding:18px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08); max-width:600px; margin:auto; }
+    h1 { margin-top:0; }
+    .status { margin-top:12px; padding:10px; border-radius:6px; }
+    .ok { background:#e6ffed; color:#0a6b2f; }
+    .err { background:#fff2f2; color:#7a1b1b; }
+    input[type="text"]{ width:100%; padding:10px; margin-top:8px; box-sizing:border-box; font-size:16px; }
+    button { margin-top:10px; padding:10px 14px; font-size:16px; cursor:pointer; border:none; border-radius:6px; background:#2b7cff; color:white; }
+    button:disabled{ background:#a8c6ff; cursor:default; }
+    small { color:#666; display:block; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Tech4FM ao vivo</h1>
+    <p>O locutor vai escolher o primeiro ouvinte que responder com a frase correta. <strong>Não diga "alô"</strong> — diga exatamente <em>Tech4FM é show!</em></p>
+
+    <label for="resposta">Digite a frase:</label>
+    <input id="resposta" type="text" placeholder="Digite aqui..." autocomplete="off" />
+    <button id="enviar">Enviar</button>
+
+    <div id="mensagem" class="status" style="display:none;"></div>
+    <small id="info">Somente a primeira resposta correta ganha. Depois de um vencedor, as tentativas são bloqueadas.</small>
+  </div>
+
+  <script>
+    const alvo = "tech4fm é show!";
+    const input = document.getElementById('resposta');
+    const btn = document.getElementById('enviar');
+    const msg = document.getElementById('mensagem');
+
+    let vencedor = false;
+
+    function mostraTexto(text, ok) {
+      msg.style.display = 'block';
+      msg.className = 'status ' + (ok ? 'ok' : 'err');
+      msg.innerText = text;
+    }
+
+    btn.addEventListener('click', function() {
+      if (vencedor) return;
+      const valor = input.value.trim().toLowerCase();
+      if (valor === alvo) {
+        vencedor = true;
+        mostraTexto('Parabéns — você ganhou! Tech4FM é show! 🎉', true);
+        input.disabled = true;
+        btn.disabled = true;
+      } else {
+        mostraTexto('Não vale — diga "Tech4FM é show!" exatamente.', false);
+      }
+    });
+
+    // Permitir enviar com Enter
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+</body>
+</html>
